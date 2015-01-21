@@ -41,4 +41,6 @@ git clone https://github.com/tpilz/LUMP.git
 ```
 Create an archive file with `tar -czf <file_name>.tar.gz <lump_directory>` and install the package (see above).
 
+To make changes to the package I recommend using the powerful R GUI [RStudio](http://www.rstudio.com/) which can also be connected to git to keep track of changes (see e.g. [this article](https://support.rstudio.com/hc/en-us/articles/200532077-Version-Control-with-Git-and-SVN)).
+
 To contribute changes create a pull request at github GUI or via command line (see git / github docs).
