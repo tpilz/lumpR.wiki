@@ -40,4 +40,5 @@ git init
 git clone https://github.com/tpilz/LUMP.git
 ```
 Create an archive file with `tar -czf <file_name>.tar.gz <lump_directory>` and install the package (see above).
-To 
+
+To contribute changes create a pull request at github GUI or via command line (see git / github docs).
