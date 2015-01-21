@@ -9,7 +9,7 @@ The following procedures were tested for Linux opensuse and R version 3.1.2.
 #### From within R
 In R execute the following:
 
-```
+```R
 # install devtools if you haven't done yet  
 install.packages("devtools")  
 # load library devtools  
@@ -19,13 +19,13 @@ install_github("tpilz/LUMP")
 ```
 **OR**  
 Download a release archive file \<release_name\>.tar.gz. In R execute the following:
-```
+```R
 install.packages("/path/to/file/<release_name>.tar.gz")
 ```
 
 #### From Shell
 Download a release archive file \<release_name\>.tar.gz. Open a shell, go to the download directory containing the release file and install the package:
-```
+```shell
 cd path/to/release
 R CMD INSTALL <release_name>.tar.gz
 ```
@@ -33,7 +33,7 @@ R CMD INSTALL <release_name>.tar.gz
 #### As a developer
 If you want to contribute to LUMP I recomment the following:  
 Install git if you don't have it yet. Open a shell, create a new directory, and clone the project into that directory:
-```
+```shell
 mkdir <lump_directory>
 cd <lump_directory>
 git init
