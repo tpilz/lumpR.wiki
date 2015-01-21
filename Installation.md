@@ -2,7 +2,9 @@
 To include the LUMP library to your R installation you can use one of the following procedures.
 
 ## Linux
-This was tested for Linux opensuse and R version 3.1.2.  
+The following procedures were tested for Linux opensuse and R version 3.1.2.  
+
+### From within R
 In R execute the following:
 
 ```
@@ -13,4 +15,14 @@ library(devtools)
 # install directly from github (master branch by default)  
 install_github("tpilz/LUMP")
 ```
+**OR**  
+Download a release archive file \<release_name\>.tar.gz. In R execute the following:
+```
+install.packages("/path/to/file/<release_name>.tar.gz")
+```
 
+### From Shell
+Download a release archive file \<release_name\>.tar.gz. Open a shell, go to the download directory containing the release file and install the package:
+```
+cd path/to/release
+R CMD INSTALL <release_name>.tar.gz
