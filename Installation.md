@@ -1,6 +1,8 @@
 # Installation
 To include the LUMP library to your R installation you can use one of the following procedures.
 
+In general you should consider the following page if you don't know it already: [R Installation and Administration](http://cran.r-project.org/doc/manuals/r-devel/R-admin.html)
+
 ## Linux
 The following procedures were tested for Linux opensuse and R version 3.1.2.  
 
