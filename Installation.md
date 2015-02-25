@@ -1,10 +1,10 @@
 # Installation
 To include the LUMP library to your R installation you can use one of the following procedures.
 
-In general you should consider the following page if you don't know it already: [R Installation and Administration](http://cran.r-project.org/doc/manuals/r-devel/R-admin.html)
+In general you should consider the R manual pages: [R Installation and Administration](http://cran.r-project.org/doc/manuals/r-devel/R-admin.html)
 
 ## Linux
-The following procedures were tested for Linux opensuse and R version 3.1.2.  
+The following procedures were tested under Linux opensuse and R version 3.1.2.  
 
 #### From within R
 In R execute the following:
@@ -44,3 +44,19 @@ Create an archive file with `tar -czf <file_name>.tar.gz <lump_directory>` and i
 To make changes to the package I recommend using the powerful R GUI [RStudio](http://www.rstudio.com/) which can also be connected to git to keep track of changes (see e.g. [this article](https://support.rstudio.com/hc/en-us/articles/200532077-Version-Control-with-Git-and-SVN)).
 
 To contribute changes create a pull request at github GUI or via command line (see git / github docs).
+
+
+## Windows
+The following procedures were tested under Windows 7 and R version 3.1.2.
+
+#### From within R
+Install the R package [Rtools](http://cran.r-project.org/bin/windows/Rtools/). Then in R execute the following:
+
+```R
+# install devtools if you haven't done yet  
+install.packages("devtools")  
+# load library devtools  
+library(devtools)  
+# install directly from github (master branch by default)  
+install_github("tpilz/LUMP")
+```
