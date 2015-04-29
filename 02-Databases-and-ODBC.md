@@ -3,7 +3,7 @@ To support different [_Database Management Systems (DBMS)_](http://en.wikipedia.
 
 
 # Setup and Usage
-In the following the installation and usage of ODBC together with different DBMS will be briefly explained. These steps war necessary to use the parameter database management functions that are included in LUMP.
+In the following the installation and usage of ODBC together with different DBMS will be briefly explained. These steps war necessary to use the parameter database management functions that are included in LUMP. Choose one of the supported DBMS.
 
 ## Windows 7
 The following instructions were tested on Windows 7 64 bit.
@@ -28,3 +28,23 @@ _START > programs > MariaDB > MySQL Client_
 
 Create a new user:
 
+```MySQL
+CREATE USER user IDENTIFIED BY 'password'
+```
+
+### SQLite
+Download the command-line shell programm for Windows ([LINK](http://www.sqlite.org/download.html)) and the ODBC driver ([LINK](http://www.ch-werner.de/sqliteodbc/)).
+
+Create an empty database:
+* copy downloaded sqlite3.exe into a directory of your choice
+* go to _START_, search for _cmd_ and open the command-line
+* switch to directory with sqlite3.exe: ``` cd <directory> ```
+* create database test.db, type: ``` sqlite3 test.db ```
+* you can now apply SQL statements (create tables etc.) and save it by typing: ``` .schema ```
+* the database test.db can now be find in the directory
+* to exit command-line sqlite type: ``` .quit ```
+
+
+### MS Access
+The ODBC driver for MS Access does not work under Windows 7 64 bit. Use the ODBC 32 bit version which can be found at: ``` C:\Windows\SysWOW64\odbcad32.exe ```.
+Now you should find the MS Access driver in the drivers list und should be able to create a data source.
