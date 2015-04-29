@@ -26,11 +26,7 @@ After download and installation you should create a new user rather than using _
 
 _START > programs > MariaDB > MySQL Client_
 
-Create a new user:
-
-```MySQL
-CREATE USER user IDENTIFIED BY 'password'
-```
+Create a new user: ```CREATE USER user IDENTIFIED BY 'password' ```
 
 ### SQLite
 Download the command-line shell programm for Windows ([LINK](http://www.sqlite.org/download.html)) and the ODBC driver ([LINK](http://www.ch-werner.de/sqliteodbc/)).
