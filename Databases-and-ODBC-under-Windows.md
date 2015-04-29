@@ -1,0 +1,1 @@
+To support different _Database Management Systems (DBMS)_ including _MS Access_ we decided to use the _Open Database Connectivity (ODBC)_ as interface for the different DMBS. An interface to R ([RODBC](http://cran.r-project.org/web/packages/RODBC/index.html)) exists, it is standard under Windows, and available for non MS Windows platforms via [unixODBC](http://www.unixodbc.org).
