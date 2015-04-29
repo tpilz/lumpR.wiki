@@ -28,6 +28,10 @@ _START > programs > MariaDB > MySQL Client_
 
 Create a new user: ```CREATE USER user IDENTIFIED BY 'password' ```
 
+Create a new database: ```CREATE DATABASE db_name```
+
+Now register the data source at ODBC (see above) and you can use it in R via the RODBC interface and LUMP.
+
 ### SQLite
 Download the command-line shell programm for Windows ([LINK](http://www.sqlite.org/download.html)) and the ODBC driver ([LINK](http://www.ch-werner.de/sqliteodbc/)).
 
