@@ -10,4 +10,21 @@ The following instructions were tested on Windows 7 64 bit.
 
 ### ODBC
 To manage ODBC sources under Windows go to:
+
 _START > Control Panel > Administrative Tools > Data Sources (ODBC)_
+
+Under _Drivers_ you can find the ODBC drivers for different DBMS. When you install a new driver for a DBMS (see instructions below) it should appear in this list.
+
+To open a new database source go to _User-DSN_ and create a new source using the driver of the respective DBMS.
+
+### MariaDB
+MariaDB is an enhanced replacement for MySQL. Read this article [>LINK<](http://www.computerworld.com.au/article/457551/dead_database_walking_mysql_creator_why_future_belongs_mariadb/) to encourage you using MariaDB rather than MySQL.
+
+It can be downloaded [HERE](https://downloads.mariadb.org/mariadb/10.0.17/). The respective ODBC driver can be found [HERE](https://downloads.mariadb.org/connector-odbc/).
+
+After download and installation you should create a new user rather than using _root_:
+
+_START > programs > MariaDB > MySQL Client_
+
+Create a new user:
+
