@@ -46,5 +46,5 @@ Create an empty database:
 
 
 ### MS Access
-The ODBC driver for MS Access does not work under Windows 7 64 bit. Use the ODBC 32 bit version which can be found at: ``` C:\Windows\SysWOW64\odbcad32.exe ```.
-Now you should find the MS Access driver in the drivers list und should be able to create a data source.
+In contrast to the afore mentioned DBMS MS Access is commercial and cost some amount of money. If you or your institute really want to spend the money you might think you will get professional and well elaborated software. However, the ODBC driver for MS Access does not work properly under 64 bit architecture. Use the ODBC 32 bit version which can be found at: ``` C:\Windows\SysWOW64\odbcad32.exe ```.
+Now you should find the MS Access driver in the drivers list und should be able to create a data source and an empty database. To connect to the database via R, again you have to use a 32 bit version of R.
