@@ -5,7 +5,7 @@ Arbitrary additional spatial information may be included in the algorithm, such 
 * quantitative data (e.g. LAI, erodibility, number of cattle per hectare...)
 * qualitative data (soil classes, geological subregions, ...)
 
-If you prefer, you can process all your geo-data in any other GIS and only import the results to GRASS before starting LUMP. Alternatively, there are some steps (e.g. subbasin delineation, creation of SVC-map) that can be performed using the command in the template file ``` LUMP_main.R ``` or the GRASS command collection ``` data_import.sh ``` (to be used from the GRASS command line).
+If you prefer, you can process all your geo-data in any other GIS and only import the results to GRASS before starting LUMP. Alternatively, there are some steps (e.g. subbasin delineation, creation of SVC-map) that can be performed using the command in the template file ``` LUMP_main.R ``` or the GRASS command collection ``` data_import.sh ``` (to be used from the GRASS command line). The example scripts can be found within the package's source in sub-directory 'examples/'.
 
 # Creating a GRASS location
 GRASS stores its data in a so called _GIS Data Base_, which is essentially the directory where it puts all its data. This directory may hold several _locations_, which in turn can hold multiple _mapsets_.
