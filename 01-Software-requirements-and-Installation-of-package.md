@@ -1,4 +1,7 @@
-# Installation
+# Software requirements
+The LUMP-package requires the free software R  [R Installation and Administration](http://cran.r-project.org), making it largely platform independent. It interacts with the free GIS GRASS
+
+# Installation of package LUMP
 To include the LUMP library to your R installation you can use one of the following procedures.
 
 In general you should consider the R manual pages: [R Installation and Administration](http://cran.r-project.org/doc/manuals/r-devel/R-admin.html)
