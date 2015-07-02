@@ -16,5 +16,5 @@ Import all geo-data that you want to include in the landscape discretization. Yo
 Remember the names that you use for the layers, they need to be specified in ``` LANDSCAPE_ATTRIBUTES ``` in ``` LUMP_main.R ```
 The region of interest must be covered completely by each map, no NODATA-values are allowed.
 
-
+After the import, there is no more need to use GRASS directly, as it will be accessed by the scripts in the background. However, results are exported back to GRASS, so you can use it any time to modify of visualize the steps.
 
