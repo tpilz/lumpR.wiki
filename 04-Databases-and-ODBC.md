@@ -22,6 +22,8 @@ MariaDB is an enhanced replacement for MySQL. Read this article [>LINK<](http://
 
 It can be downloaded [HERE](https://downloads.mariadb.org/mariadb/10.0.17/). The respective ODBC driver can be found [HERE](https://downloads.mariadb.org/connector-odbc/).
 
+_IMPORTANT NOTE (July 17, 2015): Using the MariaDB ODBC driver (v. 1.0.0) resulted in errors when trying to write data into the database using RODBC::sqlSave() whic is called within LUMP::db_fill(). However, using the MySQL Connector/ODBC 5.3.4 driver ([LINK](https://dev.mysql.com/downloads/connector/odbc/)) works fine._
+
 After download and installation you should create a new user rather than using _root_:
 
 _START > programs > MariaDB > MySQL Client_
