@@ -34,6 +34,9 @@ Create a new database: ```CREATE DATABASE db_name```
 
 Now register the data source at ODBC (see above) and you can use it in R via the RODBC interface and LUMP.
 
+_HINT: A nice GUI for Mysql/MariaDB is HeidiSQL ([LINK](http://www.heidisql.com))._
+
+
 ### SQLite
 Download the command-line shell programm for Windows ([LINK](http://www.sqlite.org/download.html)) and the ODBC driver ([LINK](http://www.ch-werner.de/sqliteodbc/)).
 
@@ -45,6 +48,8 @@ Create an empty database:
 * you can now apply SQL statements (create tables etc.) and save it by typing: ``` .schema ```
 * the database test.db can now be find in the directory
 * to exit command-line sqlite type: ``` .quit ```
+
+_HINT: A nice GUI for SQLite is SQLitebrowser ([LINK](http://sqlitebrowser.org))._
 
 
 ### MS Access
