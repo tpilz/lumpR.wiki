@@ -5,3 +5,12 @@ In my case GRASS version 6.4.5 produced a segmentation fault when running functi
 
 ### Solution:
 Update to GRASS version 6.4.6.
+
+
+## R creates many temporary files which may cause problems within very large jobs (e.g. ensemble runs)
+
+### Problem:
+R function _spgrass6::execGRASS()_ creates temporary files (via _tempfile()_) to store, e.g., comand line outputs of GRASS functions for printing in R in the case of errors etc. After ending the R session these files are deleted automatically. However, in case of large jobs (e.g. within ensemble runs) this might consume too much memory on the hard disk.
+
+### Solution:
+If you runs into errors like _No scape left on device ..._ you should adjust your scripts in a way that these temporary files are deleted when they are not needed anymore. The directory can be determined via _tempdir()_. Make sure not to accidentally delete files thar are still in use.
