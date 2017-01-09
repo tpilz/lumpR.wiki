@@ -3,7 +3,7 @@ To support different [_Database Management Systems (DBMS)_](http://en.wikipedia.
 
 
 # Setup and Usage
-In the following the installation and usage of ODBC together with different DBMS will be briefly explained. These steps war necessary to use the parameter database management functions that are included in LUMP. Choose one of the supported DBMS.
+In the following the installation and usage of ODBC together with different DBMS will be briefly explained. These steps war necessary to use the parameter database management functions that are included in lumpR. Choose one of the supported DBMS.
 
 ## Windows 7
 The following instructions were tested on Windows 7 64 bit.
@@ -22,7 +22,7 @@ MariaDB is an enhanced replacement for MySQL. Read this article [>LINK<](http://
 
 It can be downloaded [HERE](https://downloads.mariadb.org/mariadb/10.0.17/). The respective ODBC driver can be found [HERE](https://downloads.mariadb.org/connector-odbc/).
 
-_IMPORTANT NOTE (July 17, 2015): Using the MariaDB ODBC driver (v. 1.0.0) resulted in errors when trying to write data into the database using RODBC::sqlSave() whic is called within LUMP::db_fill(). However, using the MySQL Connector/ODBC 5.3.4 driver ([LINK](https://dev.mysql.com/downloads/connector/odbc/)) works fine._
+_IMPORTANT NOTE (July 17, 2015): Using the MariaDB ODBC driver (v. 1.0.0) resulted in errors when trying to write data into the database using RODBC::sqlSave() whic is called within lumpR::db_fill(). However, using the MySQL Connector/ODBC 5.3.4 driver ([LINK](https://dev.mysql.com/downloads/connector/odbc/)) works fine._
 
 After download and installation you should create a new user rather than using _root_:
 
@@ -32,7 +32,7 @@ Create a new user: ```CREATE USER user IDENTIFIED BY 'password' ```
 
 Create a new database: ```CREATE DATABASE db_name```
 
-Now register the data source at ODBC (see above) and you can use it in R via the RODBC interface and LUMP.
+Now register the data source at ODBC (see above) and you can use it in R via the RODBC interface and lumpR.
 
 _HINT: A nice GUI for Mysql/MariaDB is HeidiSQL ([LINK](http://www.heidisql.com))._
 
