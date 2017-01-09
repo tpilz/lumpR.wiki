@@ -1,8 +1,8 @@
 # Software requirements
-The LUMP-package requires the [free software R](http://cran.r-project.org), making it largely platform independent. It interacts with the free [GRASS GIS](http://grass.osgeo.org/). Subsequent steps use different options for database (see link Database on the right).
+The lumpR-package requires the [free software R](http://cran.r-project.org), making it largely platform independent. It interacts with the free [GRASS GIS](http://grass.osgeo.org/). Subsequent steps use different options for database (see link Database on the right).
 
-# Installation of package LUMP
-To include the LUMP library to your R installation you can use one of the following procedures.
+# Installation of package lumpR
+To include the lumpR library to your R installation you can use one of the following procedures.
 
 In general you should consider the R manual pages: [R Installation and Administration](http://cran.r-project.org/doc/manuals/r-devel/R-admin.html)
 
@@ -18,7 +18,7 @@ install.packages("devtools")
 # load library devtools  
 library(devtools)  
 # install directly from github (master branch by default)  
-install_github("tpilz/LUMP")
+install_github("tpilz/lumpR")
 ```
 **OR**  
 Download a release archive file \<release_name\>.tar.gz. In R execute the following:
@@ -34,13 +34,13 @@ R CMD INSTALL <release_name>.tar.gz
 ```
 
 #### As a developer
-If you want to contribute to LUMP I recomment the following:  
+If you want to contribute to lumpR I recomment the following:  
 Install git if you don't have it yet. Open a shell, create a new directory, and clone the project into that directory:
 ```shell
 mkdir <lump_directory>
 cd <lump_directory>
 git init
-git clone https://github.com/tpilz/LUMP.git
+git clone https://github.com/tpilz/lumpR.git
 ```
 Create an archive file with `tar -czf <file_name>.tar.gz <lump_directory>` and install the package (see above).
 
@@ -61,5 +61,5 @@ install.packages("devtools")
 # load library devtools  
 library(devtools)  
 # install directly from github (master branch by default)  
-install_github("tpilz/LUMP")
+install_github("tpilz/lumpR")
 ```
