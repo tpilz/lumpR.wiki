@@ -1,1 +1,1 @@
-Welcome to the LUMP wiki!
+Welcome to the lumpR wiki!
