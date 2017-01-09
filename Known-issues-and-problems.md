@@ -1,7 +1,7 @@
 ## Segmentation fault of GRASS function _v.out.ogr_ (affects _spgrass6::readVECT_)
 
 ### Problem:
-In my case GRASS version 6.4.5 produced a segmentation fault when running function _v.out.ogr_ (executed from within R when running, e.g., function _readVECT()_ which is employed by several LUMP functions).
+In my case GRASS version 6.4.5 produced a segmentation fault when running function _v.out.ogr_ (executed from within R when running, e.g., function _readVECT()_ which is employed by several lumpR functions).
 
 ### Solution:
 Update to GRASS version 6.4.6.
@@ -15,10 +15,10 @@ R function _spgrass6::execGRASS()_ creates temporary files (via _tempfile()_) to
 ### Solution:
 If you runs into errors like _No scape left on device ..._ you should adjust your scripts in a way that these temporary files are deleted when they are not needed anymore. The directory can be determined via _tempdir()_. Make sure not to accidentally delete files thar are still in use.
 
-## _LUMP::prof_class()_ produced many warnings: _Profile XXX has no elevation gain (runs flat)_
+## _lumpR::prof_class()_ produced many warnings: _Profile XXX has no elevation gain (runs flat)_
 
 ### Problem:
 This warning is caused by hillslopes (EHAs) that are entirely flat and have no elevation gain. This may occur in large flat areas, e.g., as artefacts in the DEM produced by lakes.
 
 ### Solution:
-You can accept these artefacts as LUMP will automatically ensure that there is a minimum slope necessary for many models such as WASA to produce meaningful simulations. If they are expected to have a large influence another possibility might be to exclude those flat areas completely from the simulations (i.e., by masking them from the beginning of your analyses).
+You can accept these artefacts as lumpR will automatically ensure that there is a minimum slope necessary for many models such as WASA to produce meaningful simulations. If they are expected to have a large influence another possibility might be to exclude those flat areas completely from the simulations (i.e., by masking them from the beginning of your analyses).
