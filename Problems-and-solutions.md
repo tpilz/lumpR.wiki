@@ -25,9 +25,10 @@ This warning is caused by hillslopes (EHAs) that are entirely flat and have no e
 ### Solution:
 You can accept these artefacts as lumpR will automatically ensure that there is a minimum slope necessary for many models such as WASA to produce meaningful simulations. If they are expected to have a large influence another possibility might be to exclude those flat areas completely from the simulations (i.e., by masking them from the beginning of your analyses).
 
+## _lumpR::calc_subbas()_ throws an error like: _Raster map \<accum\_t\> not found_
 
+### Problem:
+Internal function call to _r.watershed_ does not work properly and files such as _accum\_t_ or _drain\_t_ are not produced and later on not found.
 
-Error in execGRASS("r.univar", map = "accum_t", fs = "comma", flags = c("t"), : The command:
-r.univar -t map=accum_t fs=comma
-produced an error (1) during execution:
-ERROR: Raster map <accum_t> not found
+### Solution:
+In my case this happened when the DEM was in a GRASS mapset not visible to the mapset used in the current R session (i.e., the mapset given to _initGRASS()_). A solution is to use GRASS input data only from the currently initialised mapset or the PERMANENT mapset.
