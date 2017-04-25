@@ -33,17 +33,18 @@ Internal function call to _r.watershed_ does not work properly and files such as
 ### Solution:
 In my case this happened when the DEM was in a GRASS mapset not visible to the mapset used in the current R session (i.e., the mapset given to _initGRASS()_). A solution is to use GRASS input data only from the currently initialised mapset or the PERMANENT mapset.
 
+## _lumpR::prof_class()_ throws an error like: _Error in value[[3L]](cond) : Error: cannot allocate vector of size 5.9 Gb_
+
 ### Problem:
-Call to prof_class() exceeds available memory, e.g. 
-Error in value[[3L]](cond) : Error: cannot allocate vector of size 5.9 Gb
+Call exceeds available memory. The size of the results of area2catena() (the catenas derived from the EHAs, i.e. rstats.txt) is too large.
 
 ### Solution:
-In general, the size of the results of area2catena() (the catenas derived from the EHAs, i.e. rstats.txt) is too large. It can be reduced by any of the following steps:
+The size of rstats.txt can be reduced by any of the following steps:
 - reduce number of attributes (map layers) involved (e.g. by removing columns in rstats.txt)
 - reduce number of EHAs generated (increase eha_thresh)
 - reduce number of classes of categorical layers, especially for soil, vegetation and, thus, SVC
--- aggregate classes
--- remove classes with minor fractions
+   * aggregate classes
+   * remove classes with minor fractions
 
 Alternatively, rstats.txt could be split manually and prof_class() be run twice. Re-joining the results may require careful checks to avoid duplicate IDs in the resulting LUs.
 
