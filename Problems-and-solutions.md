@@ -37,10 +37,12 @@ In my case this happened when the DEM was in a GRASS mapset not visible to the m
 
 ### Problem:
 Call exceeds available memory. The size of the results of _area2catena()_ (the catenas derived from the EHAs, i.e. rstats.txt) is too large.
+So far, _prof_class_ has been sucessfully run on a standard Windows desktop ($ GB RAM) on > 28000 EHAs, with 5 layers and 960 classes in total. 
 
 ### Solution:
 - use 64-bit version of R
 - disable silhouette plot (_lumpR::prof_class(..., silhouette=FALSE)_)
+- reduce _max_com_length_ to a smaller value
 The size of rstats.txt can be reduced by any of the following steps:
 - reduce number of attributes (map layers) involved (e.g. by removing columns in rstats.txt). Anything that you do not use in classification or later analysis may be removed (e.g. vegetation and soil are often contained in SVC already) 
 - reduce number of EHAs generated (increase eha_thresh)
