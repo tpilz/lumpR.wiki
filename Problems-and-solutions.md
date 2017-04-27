@@ -36,11 +36,13 @@ In my case this happened when the DEM was in a GRASS mapset not visible to the m
 ## _lumpR::prof_class()_ throws an error like: _Error in value\[\[3L\]\](cond) : Error: cannot allocate vector of size 5.9 Gb_
 
 ### Problem:
-Call exceeds available memory. The size of the results of area2catena() (the catenas derived from the EHAs, i.e. rstats.txt) is too large.
+Call exceeds available memory. The size of the results of _area2catena()_ (the catenas derived from the EHAs, i.e. rstats.txt) is too large.
 
 ### Solution:
+- use 64-bit version of R
+- disable silhouette plot (_lumpR::prof_class(..., silhouette=FALSE)_)
 The size of rstats.txt can be reduced by any of the following steps:
-- reduce number of attributes (map layers) involved (e.g. by removing columns in rstats.txt)
+- reduce number of attributes (map layers) involved (e.g. by removing columns in rstats.txt). Anything that you do not use in classification or later analysis may be removed (e.g. vegetation and soil are often contained in SVC already) 
 - reduce number of EHAs generated (increase eha_thresh)
 - reduce number of classes of categorical layers, especially for soil, vegetation and, thus, SVC
    * aggregate classes
