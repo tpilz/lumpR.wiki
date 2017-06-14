@@ -1,38 +1,43 @@
 # General Information
-To support different [_Database Management Systems (DBMS)_](http://en.wikipedia.org/wiki/Database) including _MS Access_ we decided to use the [_Open Database Connectivity (ODBC)_](http://en.wikipedia.org/wiki/Open_Database_Connectivity) as interface to support different DMBS and ensure platform independence. An interface to R ([RODBC](http://cran.r-project.org/web/packages/RODBC/index.html)) exists, it is standard under Windows, and available for non MS Windows platforms via [unixODBC](http://www.unixodbc.org).
+lumpR supports different [_Database Management Systems (DBMS)_](http://en.wikipedia.org/wiki/Database) for enhancing flexibility and portability.
+To connect to the DBMS, lumpR employs [_Open Database Connectivity (ODBC)_](http://en.wikipedia.org/wiki/Open_Database_Connectivity) as common interface . An interface to R, ([RODBC](http://cran.r-project.org/web/packages/RODBC/index.html)) exists, it is standard under Windows, and available for non-Windows platforms via [unixODBC](http://www.unixodbc.org).
 
 
 # Setup and Usage
-In the following the installation and usage of ODBC together with different DBMS will be briefly explained. These steps war necessary to use the parameter database management functions that are included in lumpR. Choose one of the supported DBMS.
+lumpR requires a) a working DBMS; b) the ODC-drivers and connection to it. Optionally, you may want to have a c) front end / GUI for manual modifications of the DB.
 
-## Windows 7
-The following instructions were tested on Windows 7 64 bit.
+Choose one of the supported DBMS. Unfortunately, there is no silver bullet: All options have their pros and cons:
+||support on Linux|support on Windows|extent of software|resulting DB in single, portable file?|remarks|
+|---|---|---|---|---|---|
+|MariaDB /MySQL|+|+|large|no|some issues with ODBC driver|
+|SQLite|+|+|small|yes||
+|MS Access|-|++|small on Windows|yes|proprietary;|
 
-### ODBC
-To manage ODBC sources under Windows go to:
 
-_START > Control Panel > Administrative Tools > Data Sources (ODBC)_
+Note for Windows users: Make sure you use consistent architecture (32 OR 64 bit versions) for the entire software chain: DBMS, ODBC-driver, odbc-connection service, R. We often had issues with 64-bit versions, 32-bit is recommended.
 
-Under _Drivers_ you can find the ODBC drivers for different DBMS. When you install a new driver for a DBMS (see instructions below) it should appear in this list.
-
-To open a new database source go to _User-DSN_ and create a new source using the driver of the respective DBMS.
+## a) DBMS
 
 ### MariaDB
 MariaDB is an enhanced replacement for MySQL. Read this article [>LINK<](http://www.computerworld.com.au/article/457551/dead_database_walking_mysql_creator_why_future_belongs_mariadb/) to encourage you using MariaDB rather than MySQL.
 
-It can be downloaded [HERE](https://downloads.mariadb.org/mariadb/10.0.17/). The respective ODBC driver can be found [HERE](https://downloads.mariadb.org/connector-odbc/).
+It can be downloaded [HERE](https://downloads.mariadb.org/mariadb/). The respective ODBC driver can be found [HERE](https://downloads.mariadb.org/connector-odbc/).
 
-_IMPORTANT NOTE (July 17, 2015): Using the MariaDB ODBC driver (v. 1.0.0) resulted in errors when trying to write data into the database using RODBC::sqlSave() whic is called within lumpR::db_fill(). However, using the MySQL Connector/ODBC 5.3.4 driver ([LINK](https://dev.mysql.com/downloads/connector/odbc/)) works fine._
+_IMPORTANT NOTES_:
+MariaDB ODBC driver (v. 1.0.0) resulted in errors when trying to write data into the database using RODBC::sqlSave() which is called within lumpR::db_fill(). (July 17, 2015)
+MariaDB ODBC driver (v. 2.0.15) seemed to work with lumpR, but had issues when using LibreOffice Base as frontend.
+However, using the MySQL Connector/ODBC 5.3.4 driver ([LINK](https://dev.mysql.com/downloads/connector/odbc/)) works fine._
 
-After download and installation you should create a new user rather than using _root_:
+After download and installation you should create a new user rather than using _root_. This can be done with HeidiSQL or from console:
 
-_START > programs > MariaDB > MySQL Client_
+_START > programs > MariaDB > MySQL Client_ (Windows)
 
-Create a new user: ```CREATE USER user IDENTIFIED BY 'password' ```
+Create a new user: ```CREATE USER user_name IDENTIFIED BY 'your_password'; ```
+Log-off: ```QUIT; ```
+re-start from console: ```mysql --user=user_name --password=your_password````
+Create a new database: ```CREATE DATABASE db_name;```
 
-Create a new database: ```CREATE DATABASE db_name```
-
-Now register the data source at ODBC (see above) and you can use it in R via the RODBC interface and lumpR.
+Now register the data source at ODBC (see below).
 
 _HINT: A nice GUI for Mysql/MariaDB is HeidiSQL ([LINK](http://www.heidisql.com))._
 
@@ -53,5 +58,27 @@ _HINT: A nice GUI for SQLite is SQLitebrowser ([LINK](http://sqlitebrowser.org))
 
 
 ### MS Access
-In contrast to the afore mentioned DBMS MS Access is commercial and cost some amount of money. If you or your institute really want to spend the money you might think you will get professional and well elaborated software. However, the ODBC driver for MS Access does not work properly under 64 bit architecture. Use the ODBC 32 bit version which can be found at: ``` C:\Windows\SysWOW64\odbcad32.exe ```.
-Now you should find the MS Access driver in the drivers list und should be able to create a data source and an empty database. To connect to the database via R, again you have to use a 32 bit version of R.
+In contrast to the aforementioned DBMS, MS Access is commercial. However, the database and ODBC-driver are included in standard Windows (no further installations required). The front-end (MS Access application, see below) is part of the Office Suite, is not free, but optional for lumpR.
+ 
+
+### b) ODBC connection
+The following instructions were tested on Windows 7 64 bit.
+To manage ODBC sources under Windows go to:
+
+_START > Control Panel > Administrative Tools > Data Sources (ODBC)_
+
+Note: The (standard) 64-bit version reportedly often causes trouble.  Match the architecture of you DBMS and ODBC-driver. If required, use the 32-bit version of the ODBC connector from: ``` C:\Windows\SysWOW64\odbcad32.exe ```.
+
+Under _Drivers_ you can find the ODBC drivers for different DBMS. When you install a new driver for a DBMS (see instructions below) it should appear in this list.
+
+If you are logged-in as the administrator, go to _System-DSN_, otherwise _User-DSN_.
+Create a new source using the driver of the respective DBMS. The respective name then need to be specified as _dbname_ in the respective _lumpR_-commands.
+
+### c) Frontend / GUI
+frontends supporting ODBC can be used on any of the DBMS:
+* MS Access: commercial; most convenient copy-and-paste options for bulk editing and when MS Access files are used
+* LibreOffice Base: free; similar to MS Access, but poorer copy-paste-options; apparently restricted command set
+
+DBMS-specific frontends:
+* SQLitebrowser 
+* HeidiSQL
