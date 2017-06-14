@@ -80,5 +80,5 @@ frontends supporting ODBC can be used on any of the DBMS:
 * LibreOffice Base: free; similar to MS Access, but poorer copy-paste-options; apparently restricted command set
 
 DBMS-specific frontends:
-* SQLitebrowser 
+* SQLitebrowser: No convenient data editing options. Can only open db-files generates with parameter "-ascii", which, in turn, are not compatible with the ODBC-driver.  
 * HeidiSQL
