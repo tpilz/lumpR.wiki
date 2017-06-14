@@ -7,6 +7,7 @@ To connect to the DBMS, lumpR employs [_Open Database Connectivity (ODBC)_](http
 lumpR requires a) a working DBMS; b) the ODC-drivers and connection to it. Optionally, you may want to have a c) front end / GUI for manual modifications of the DB.
 
 Choose one of the supported DBMS. Unfortunately, there is no silver bullet: All options have their pros and cons:
+
 ||support on Linux|support on Windows|extent of software|resulting DB in single, portable file?|remarks|
 |---|---|---|---|---|---|
 |MariaDB /MySQL|+|+|large|no|some issues with ODBC driver|
@@ -30,12 +31,11 @@ However, using the MySQL Connector/ODBC 5.3.4 driver ([LINK](https://dev.mysql.c
 
 After download and installation you should create a new user rather than using _root_. This can be done with HeidiSQL or from console:
 
-_START > programs > MariaDB > MySQL Client_ (Windows)
-
-Create a new user: ```CREATE USER user_name IDENTIFIED BY 'your_password'; ```
-Log-off: ```QUIT; ```
-re-start from console: ```mysql --user=user_name --password=your_password````
-Create a new database: ```CREATE DATABASE db_name;```
+* _START > programs > MariaDB > MySQL Client_ (Windows)
+* Create a new user: ```CREATE USER user_name IDENTIFIED BY 'your_password'; ```
+* Log-off: ```QUIT; ```
+* re-start from console: ```mysql --user=user_name --password=your_password````
+* Create a new database: ```CREATE DATABASE db_name;```
 
 Now register the data source at ODBC (see below).
 
@@ -61,7 +61,7 @@ _HINT: A nice GUI for SQLite is SQLitebrowser ([LINK](http://sqlitebrowser.org))
 In contrast to the aforementioned DBMS, MS Access is commercial. However, the database and ODBC-driver are included in standard Windows (no further installations required). The front-end (MS Access application, see below) is part of the Office Suite, is not free, but optional for lumpR.
  
 
-### b) ODBC connection
+## b) ODBC connection
 The following instructions were tested on Windows 7 64 bit.
 To manage ODBC sources under Windows go to:
 
@@ -74,7 +74,7 @@ Under _Drivers_ you can find the ODBC drivers for different DBMS. When you insta
 If you are logged-in as the administrator, go to _System-DSN_, otherwise _User-DSN_.
 Create a new source using the driver of the respective DBMS. The respective name then need to be specified as _dbname_ in the respective _lumpR_-commands.
 
-### c) Frontend / GUI
+## c) Frontend / GUI
 frontends supporting ODBC can be used on any of the DBMS:
 * MS Access: commercial; most convenient copy-and-paste options for bulk editing and when MS Access files are used
 * LibreOffice Base: free; similar to MS Access, but poorer copy-paste-options; apparently restricted command set
