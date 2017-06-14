@@ -69,7 +69,7 @@ _START > Control Panel > Administrative Tools > Data Sources (ODBC)_
 
 Note: The (standard) 64-bit version reportedly often causes trouble.  Match the architecture of you DBMS and ODBC-driver. If required, use the 32-bit version of the ODBC connector from: ``` C:\Windows\SysWOW64\odbcad32.exe ```.
 
-Under _Drivers_ you can find the ODBC drivers for different DBMS. When you install a new driver for a DBMS (see instructions below) it should appear in this list.
+Under _Drivers_ you can find the ODBC drivers for different DBMS. When you install a new driver for a DBMS it should appear in this list.
 
 If you are logged-in as the administrator, go to _System-DSN_, otherwise _User-DSN_.
 Create a new source using the driver of the respective DBMS. The respective name then need to be specified as _dbname_ in the respective _lumpR_-commands.
