@@ -15,7 +15,8 @@ Choose one of the supported DBMS. Unfortunately, there is no silver bullet: All 
 |MS Access|-|++|small on Windows|yes|proprietary;|
 
 
-Note for Windows users: Make sure you use consistent architecture (32 OR 64 bit versions) for the entire software chain: DBMS, ODBC-driver, odbc-connection service, R. We often had issues with 64-bit versions, 32-bit is recommended.
+Note for Windows users: Make sure you use consistent architecture (32 OR 64 bit versions) for the entire software chain: DBMS, ODBC-driver, odbc-connection service, R. 
+We often had issues with 64-bit versions (2017), 32-bit is recommended.
 
 ## a) DBMS
 
@@ -26,7 +27,7 @@ It can be downloaded [HERE](https://downloads.mariadb.org/mariadb/). The respect
 
 _IMPORTANT NOTES_:
 MariaDB ODBC driver (v. 1.0.0) resulted in errors when trying to write data into the database using RODBC::sqlSave() which is called within lumpR::db_fill(). (July 17, 2015)
-MariaDB ODBC driver (v. 2.0.15) seemed to work with lumpR, but had issues when using LibreOffice Base as frontend.
+MariaDB ODBC driver (v. 2.0.15, v. 3.0.0) seemed to work with lumpR, but had issues when using LibreOffice Base as frontend.
 However, using the MySQL Connector/ODBC 5.3.4 driver ([LINK](https://dev.mysql.com/downloads/connector/odbc/)) works fine._
 
 After download and installation you should create a new user rather than using _root_. This can be done with HeidiSQL or from console:
@@ -78,8 +79,8 @@ Create a new source using the driver of the respective DBMS. The respective name
 ## c) Frontend / GUI
 frontends supporting ODBC can be used on any of the DBMS:
 * MS Access: commercial; most convenient copy-and-paste options for bulk editing and when MS Access files are used
-* LibreOffice Base: free; similar to MS Access, but poorer copy-paste-options; apparently restricted command set
+* LibreOffice Base: free; similar to MS Access, but poorer copy-paste-options; apparently restricted SQL-command set; needs 32-bit-ODBC-driver under Windows (Libre Office 5.3.3)
 
 DBMS-specific frontends:
 * SQLitebrowser: No convenient data editing options. Can only open db-files generates with parameter "-ascii", which, in turn, are not compatible with the ODBC-driver.  
-* HeidiSQL
+* HeidiSQL: supports MySQL/MariaDB, Microsoft SQL and PostGre. Simple table editing options only.
