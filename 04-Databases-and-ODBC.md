@@ -69,7 +69,7 @@ To manage ODBC sources under Windows go to:
 
 _START > Control Panel > Administrative Tools > Data Sources (ODBC)_
 
-Note: The (standard) 64-bit version reportedly often causes trouble.  Match the architecture of you DBMS and ODBC-driver. If required, use the 32-bit version of the ODBC connector from: ``` C:\Windows\SysWOW64\odbcad32.exe ```.
+Note: The (standard) 64-bit version reportedly often causes trouble.  Match the architecture of you DBMS and ODBC-driver. If required, use the 32-bit version of the ODBC connector from: ``` C:\Windows\SysWOW64\odbcad32.exe ```. In such a case you also need to run a 32-bit version of R.
 
 Under _Drivers_ you can find the ODBC drivers for different DBMS. When you install a new driver for a DBMS it should appear in this list.
 
