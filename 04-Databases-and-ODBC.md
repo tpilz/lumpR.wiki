@@ -74,7 +74,7 @@ Note: The (standard) 64-bit version reportedly often causes trouble.  Match the 
 Under _Drivers_ you can find the ODBC drivers for different DBMS. When you install a new driver for a DBMS it should appear in this list.
 
 If you are logged-in as the administrator, go to _System-DSN_, otherwise _User-DSN_.
-Create a new source using the driver of the respective DBMS. The respective name then need to be specified as _dbname_ in the respective _lumpR_-commands.
+Create a new source using the driver of the respective DBMS. The respective name then need to be specified as _dbname_ in the respective _lumpR_-commands. If you create a _System-DSN_ you also need to run R as administrator.
 
 ## c) Frontend / GUI
 frontends supporting ODBC can be used on any of the DBMS:
