@@ -41,9 +41,11 @@ So far, _prof_class_ has been sucessfully run on a standard Windows desktop ($ G
 
 ### Solution:
 - use 64-bit version of R
+- clear workspace (_rm(list=ls())_ or start new session)
 - disable silhouette plot (_lumpR::prof_class(..., silhouette=FALSE)_)
-- reduce _max_com_length_ to a smaller value
-The size of rstats.txt can be reduced by any of the following steps:
+- disable all plots (_lumpR::prof_class(..., make_plots=FALSE)_)
+- set _max_com_length_ to a smaller value
+The size of rstats.txt can be reduced by any of the following steps (requires re-doing prior steps like _area2catena()_:
 - reduce number of attributes (map layers) involved (e.g. by removing columns in rstats.txt). Anything that you do not use in classification or later analysis may be removed (e.g. vegetation and soil are often contained in SVC already) 
 - reduce number of EHAs generated (increase eha_thresh)
 - reduce number of classes of categorical layers, especially for soil, vegetation and, thus, SVC
