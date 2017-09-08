@@ -42,7 +42,7 @@ So far, _prof_class_ has been sucessfully run on a standard Windows desktop ($ G
 ### Solution:
 - use 64-bit version of R
 - clear workspace (_rm(list=ls())_ or start new session)
-- disable silhouette plot (_lumpR::prof_class(..., silhouette=FALSE)_)
+- disable silhouette plot (_lumpR::prof_class(..., plot_silhouette=FALSE)_)
 - disable all plots (_lumpR::prof_class(..., make_plots=FALSE)_)
 - set _max_com_length_ to a smaller value
 The size of rstats.txt can be reduced by any of the following steps (requires re-doing prior steps like _area2catena()_:
