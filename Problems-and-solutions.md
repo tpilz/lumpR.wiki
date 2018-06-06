@@ -1,3 +1,12 @@
+## "*.exe not found" when issueing GRASS commands through R
+
+### Problem:
+R issues "Error in system(cmd0, intern = TRUE) : 'r.mask.exe' not found" or similar.
+This error is restricted to Windows systems and seems to occur when a GRASS function has been called before initializing the GRASS session. Then, it still remains even after performing the initialization.
+
+### Solution:
+restart R-session.
+
 ## Segmentation fault of GRASS function _v.out.ogr_ (affects _spgrass6::readVECT_)
 
 ### Problem:
