@@ -64,7 +64,7 @@ In contrast to the aforementioned DBMS, MS Access is commercial. However, the da
  
 
 ## b) ODBC connection
-The following instructions were tested on Windows 7 64 bit.
+The following instructions were tested on Windows 10 64 bit.
 To manage ODBC sources under Windows go to:
 
 _START > Control Panel > Administrative Tools > Data Sources (ODBC)_
@@ -79,7 +79,7 @@ Create a new source using the driver of the respective DBMS. The respective name
 ## c) Frontend / GUI
 frontends supporting ODBC can be used on any of the DBMS:
 * MS Access: commercial; most convenient copy-and-paste options for bulk editing and when MS Access files are used
-* LibreOffice Base: free; similar to MS Access, but poorer copy-paste-options; apparently restricted SQL-command set; needs 32-bit-ODBC-driver under Windows (Libre Office 5.3.3)
+* LibreOffice Base: free; similar to MS Access, but poorer copy-paste-options; apparently restricted SQL-command set
 
 DBMS-specific frontends:
 * SQLitebrowser: No convenient data editing options. Can only open db-files generates with parameter "-ascii", which, in turn, are not compatible with the ODBC-driver.  
