@@ -23,7 +23,7 @@ Older systems often had issues with 64-bit versions (2017), 32-bit is recommende
 ### MariaDB
 MariaDB is an enhanced replacement for MySQL. Read this article [>LINK<](http://www.computerworld.com.au/article/457551/dead_database_walking_mysql_creator_why_future_belongs_mariadb/) to encourage you using MariaDB rather than MySQL.
 
-It can be downloaded [HERE](https://downloads.mariadb.org/mariadb/). The respective ODBC driver (a.k.a. "connector") can be found [HERE](https://downloads.mariadb.org/connector-odbc/). Both need to be installed.
+It can be downloaded [HERE](https://mariadb.com/downloads/community/). The respective ODBC driver (a.k.a. "connector") can be found [HERE](https://mariadb.com/downloads/connectors/connectors-data-access/odbc-connector). Both need to be installed.
 
 
 After download and installation you should create a new user rather than using _root_. This can be done with HeidiSQL or from console:
