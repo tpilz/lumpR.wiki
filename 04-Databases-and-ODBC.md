@@ -38,7 +38,7 @@ After download and installation you should create a new user rather than using _
 
 Now register the data source at ODBC (see below).
 
-_HINT: A nice GUI for Mysql/MariaDB is HeidiSQL ([LINK](http://www.heidisql.com))._
+_HINT: A nice GUI for Mysql/MariaDB is HeidiSQL ([LINK](http://www.heidisql.com)). It is usually installed automatically along with MariaDB_
 
 
 ### SQLite
