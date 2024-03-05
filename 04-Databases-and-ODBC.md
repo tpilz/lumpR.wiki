@@ -35,6 +35,7 @@ After download and installation you should create a new user rather than using _
 * _START > programs > MariaDB > MySQL Client_ (Windows)
 * Create a new user: ```CREATE USER your_user_name IDENTIFIED BY 'your_password'; ```
 * Create a new database: ```CREATE DATABASE your_db_name;```
+* Select the new database: ```USE your_db_name;```
 * Grant permissions: ```GRANT ALTER, CREATE, CREATE TABLESPACE, CREATE TEMPORARY TABLES, CREATE VIEW, DELETE, DROP, INDEX, INSERT, UPDATE, SHOW VIEW, SHOW DATABASES, PROCESS, SELECT  ON your_db_name TO 'your_user_name'@'%';```
 ```FLUSH PRIVILEGES; ```
 * Log-off: ```QUIT; ```
