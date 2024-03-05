@@ -16,7 +16,7 @@ Choose one of the supported DBMS. Unfortunately, there is no silver bullet: All 
 
 
 Note for Windows users: Make sure you use consistent architecture (32 OR 64 bit versions) for the entire software chain: DBMS, ODBC-driver, odbc-connection service, R. 
-We often had issues with 64-bit versions (2017), 32-bit is recommended.
+Older systems often had issues with 64-bit versions (2017), 32-bit is recommended. As of 2024, 64-bit versions seem to be ok.
 
 ## a) DBMS
 
