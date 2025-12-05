@@ -1,5 +1,5 @@
 # General Information
-The lumpR core functions expect all geo-data (i.e. DEM, landuse, soil, ...) to be available in the free [GRASS GIS](http://grass.osgeo.org/). Please install GRASS, if you don't have it already.
+The lumpR core functions expect all geo-data (i.e. DEM, landuse, soil, ...) to be available in the free [GRASS GIS](http://grass.osgeo.org/).  Please install GRASS. On Linux, please (also) get grass-dev: ``sudo apt install grass grass-dev``.
 At least, a digital elevation model (DEM) is mandatory for lumpR.
 Arbitrary additional spatial information may be included in the algorithm, such as
 * quantitative data (e.g. LAI, erodibility, number of cattle per hectare...)
