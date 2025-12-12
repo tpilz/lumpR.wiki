@@ -1,5 +1,5 @@
 # General Information
-The lumpR core functions expect all geo-data (i.e. DEM, landuse, soil, ...) to be available in the free [GRASS GIS](http://grass.osgeo.org/).  Please install GRASS. On Linux, please (also) get grass-dev: ``sudo apt install grass grass-dev``. Start GRASS and install the extensions ``r.stream.order`` and ``r.stream.distance``.
+The lumpR core functions expect all geo-data (i.e. DEM, landuse, soil, ...) to be available in the free [GRASS GIS](http://grass.osgeo.org/).  Please install GRASS (see [Installation instructions](https://github.com/tpilz/lumpR/wiki/01-Software-requirements-and-Installation-of-package) ). 
 
 Regarding data, at least, a digital elevation model (DEM) is mandatory for lumpR.
 Arbitrary additional spatial information may be included in the algorithm, such as
