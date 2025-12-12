@@ -1,5 +1,9 @@
 # Software requirements
-The lumpR-package requires the [free software R](http://cran.r-project.org), making it largely platform independent. It interacts with the free [GRASS GIS](http://grass.osgeo.org/). Subsequent steps use different options for database (see chapter [Database](04-Databases-and-ODBC) on the right).
+The lumpR-package requires the [free software R](#r), making it largely platform independent. It interacts with the free [GRASS GIS](grass). Subsequent steps use different options for database (see chapter [Database](04-Databases-and-ODBC) on the right for detailed information).
+
+<a id="r"></a>
+# R
+Install the [free software R](http://cran.r-project.org). For ease-of-use, you may also want to consider using the GUI [RStudio / Posit](https://posit.co/downloads/) .
 
 # Installation of package lumpR
 To include the lumpR library to your R installation, you can use one of the following procedures.
@@ -60,3 +64,7 @@ library(devtools)
 # install directly from github (master branch by default)  
 install_github("tpilz/lumpR")
 ```
+<a id="grass"></a>
+# GRASS GIS
+lumpR connects to the free [GRASS GIS](http://grass.osgeo.org/). Install GRASS on your system. On Linux, please (also) get grass-dev: ``sudo apt install grass grass-dev``. Start GRASS and install the extensions ``r.stream.order`` and ``r.stream.distance``, using the GUI (...) or the command line.
+
