@@ -1,19 +1,15 @@
 # Software requirements
-The lumpR-package requires the [free software R](http://cran.r-project.org), making it largely platform independent. It interacts with the free [GRASS GIS](http://grass.osgeo.org/). Subsequent steps use different options for database (see link Database on the right).
+The lumpR-package requires the [free software R](http://cran.r-project.org), making it largely platform independent. It interacts with the free [GRASS GIS](http://grass.osgeo.org/). Subsequent steps use different options for database (see chapter [Database](04-Databases-and-ODBC) on the right).
 
 # Installation of package lumpR
-To include the lumpR library to your R installation you can use one of the following procedures.
-
-In general you should consider the R manual pages: [R Installation and Administration](http://cran.r-project.org/doc/manuals/r-devel/R-admin.html)
+To include the lumpR library to your R installation, you can use one of the following procedures.
 
 ## Linux
-The following procedures were tested under Linux opensuse and R version 3.1.2.  
+The following procedures were tested under Linux opensuse and R version 3.1.2 adn Linux Mint, R version 4.3.  
 
 #### From within R
-In R execute the following:
-
 ```R
-# install devtools if you haven't done yet  
+# install devtools
 install.packages("devtools")  
 # load library devtools  
 library(devtools)  
@@ -27,36 +23,37 @@ install.packages("/path/to/file/<release_name>.tar.gz")
 ```
 
 #### From Shell
-Download a release archive file \<release_name\>.tar.gz. Open a shell, go to the download directory containing the release file and install the package:
+Download a release [archive file](https://github.com/tpilz/lumpR/releases) \<release_name\>.tar.gz. Open a shell, go to the download directory containing the release file and install the package:
 ```shell
 cd path/to/release
 R CMD INSTALL <release_name>.tar.gz
 ```
 
 #### As a developer
-If you want to contribute to lumpR I recomment the following:  
-Install git if you don't have it yet. Open a shell, create a new directory, and clone the project into that directory:
+If you want to contribute to lumpR, please install git. Open a shell, create a new directory, and clone the project into that directory:
 ```shell
 mkdir <lump_directory>
 cd <lump_directory>
 git init
 git clone https://github.com/tpilz/lumpR.git
 ```
-Create an archive file with `tar -czf <file_name>.tar.gz <lump_directory>` and install the package (see above).
 
-To make changes to the package I recommend using the powerful R GUI [RStudio](http://www.rstudio.com/) which can also be connected to git to keep track of changes (see e.g. [this article](https://support.rstudio.com/hc/en-us/articles/200532077-Version-Control-with-Git-and-SVN)).
+To make changes to the package I recommend using the powerful R GUI [RStudio](http://www.rstudio.com/), which can also be connected to git to keep track of changes (see e.g. [this article](https://support.rstudio.com/hc/en-us/articles/200532077-Version-Control-with-Git-and-SVN)).
 
-To contribute changes create a pull request at github GUI or via command line (see git / github docs).
+The altered package can be installed to R by eiterh using the functionality built into RStudio (tab "Install" in the upper right or running
+`R CMD INSTALL lumpR` from the parent directory of the project.
+
+To contribute changes, extensively test your modifications. Then, create a pull request at github GUI or via command line (see git / github docs).
 
 
 ## Windows
 The following procedures were tested under Windows 7 and R version 3.1.2.
 
 #### From within R
-Install the R package [Rtools](http://cran.r-project.org/bin/windows/Rtools/). Then in R execute the following:
+Install the R package [Rtools](http://cran.r-project.org/bin/windows/Rtools/). From R command line, execute the following:
 
 ```R
-# install devtools if you haven't done yet  
+# install devtools 
 install.packages("devtools")  
 # load library devtools  
 library(devtools)  
