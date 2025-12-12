@@ -8,11 +8,11 @@ lumpR requires
 
 a) a working [DBMS](#dbms); 
 
-b) the ODC-drivers and connection to it. 
+b) the [ODBC-driver](#odbc) and connection to it. 
 
 Optionally, you may want to have a 
 
-c) front end / GUI for manual modifications of the DB.
+c) [front end / GUI](#frontend) for manual modifications of the DB.
 
 Choose one of the supported DBMS. Others MAY also work, but have not been tested. Unfortunately, there is no silver bullet: All options have their pros and cons:
 
@@ -30,14 +30,14 @@ Older systems often had issues with 64-bit versions (2017), 32-bit is recommende
 ## a) DBMS
 
 ### MariaDB
-MariaDB is an enhanced replacement for MySQL. Read this article [>LINK<](http://www.computerworld.com.au/article/457551/dead_database_walking_mysql_creator_why_future_belongs_mariadb/) to encourage you using MariaDB rather than MySQL.
+MariaDB is an enhanced replacement for MySQL. Read [this article](http://www.computerworld.com.au/article/457551/dead_database_walking_mysql_creator_why_future_belongs_mariadb/) to encourage you using MariaDB rather than MySQL.
 
 It can be downloaded [HERE](https://mariadb.com/downloads/community/). The respective ODBC driver (a.k.a. "connector") can be found [HERE](https://mariadb.com/downloads/connectors/connectors-data-access/odbc-connector). Both need to be installed.
 
 
-After download and installation you should create a new user rather than using _root_. This can be done with HeidiSQL or from console:
+After download and installation you should create a new user rather than using _root_. This can be done with the accompanying front end HeidiSQL or from console:
 
-* _START > programs > MariaDB > MySQL Client_ (Windows)
+* _START > programs > MariaDB > MySQL Client_ (Windows) or ```mysql``` from console
 * Create a new user: ```CREATE USER your_user_name IDENTIFIED BY 'your_password'; ```
 * Create a new database: ```CREATE DATABASE your_db_name;```
 * Select the new database: ```USE your_db_name;```
@@ -51,28 +51,23 @@ _HINT: A nice GUI for Mysql/MariaDB is HeidiSQL ([LINK](http://www.heidisql.com)
 
 
 ### SQLite
-Download the command-line shell programm for Windows ([LINK](http://www.sqlite.org/download.html)) and the ODBC driver ([LINK](http://www.ch-werner.de/sqliteodbc/)).
+Lightweight DBMS, commonly preinstalled on Linux systems (type ``sqlite3`` in console for checking). The ODBC-connection needs to be configured, though ([see below](#odbc)).
 
-Create an empty database:
-* copy downloaded sqlite3.exe into a directory of your choice
-* go to _START_, search for _cmd_ and open the command-line
-* switch to directory with sqlite3.exe: ``` cd <directory> ```
-* create database test.db, type: ``` sqlite3 test.db ```
-* you can now apply SQL statements (create tables etc.) and save it by typing: ``` .schema ```
-* the database test.db can now be find in the directory
-* to exit command-line sqlite type: ``` .quit ```
+For Windows, download the command-line programm ([LINK](http://www.sqlite.org/download.html)) and the ODBC driver ([LINK](http://www.ch-werner.de/sqliteodbc/)). 
 
-_HINT: A nice GUI for SQLite is SQLitebrowser ([LINK](http://sqlitebrowser.org))._
+_HINT: A nice cross-platform GUI for SQLite is [SQLitebrowser ](http://sqlitebrowser.org) ._
 
 
 ### MS Access
-In contrast to the aforementioned DBMS, MS Access is commercial. However, the database and ODBC-driver are included in standard Windows (no further installations required). The front-end (MS Access application, see below) is part of the Office Suite, is not free, but optional for lumpR.
+In contrast to the aforementioned DBMS, MS Access is commercial. However, the database and ODBC-driver are included in standard Windows (no further installations required). The front-end (MS Access application, see below) is part of the Office Suite is a powerful [frontend](#frontend). However, it is not free, and only optional for lumpR.
  
 <a id="odbc"></a>
 ## b) ODBC connection
+Make sure you installed the ODBC-drivers (a.k.a. "connectors") corresponding to your chosen DBMS and platform.
 
-The following instructions were tested on Windows 10 64 bit.
-To manage ODBC sources under Windows go to:
+For configuring ODBC-drivers under Linux, see e.g. these [Instructions](https://wiki.ubuntuusers.de/ODBC-Datenquellen_einrichten/)
+
+To manage ODBC sources under Windows go to (tested on Windows 10 64 bit):
 
 _START > Control Panel > Administrative Tools > Data Sources (ODBC)_
 
@@ -93,10 +88,10 @@ Create a new source using the driver of the respective DBMS. The respective name
 	
 <a id="frontend"></a>
 ## c) Frontend / GUI
-
-frontends supporting ODBC can be used on any of the DBMS:
+Frontends are not required for lumpR, but greatly facilitate teh inspection of the results and adjusting the parameters that lumpR could not determine. 
+Some frontends supporting ODBC can be used on any of the mentioned DBMS using their ODBC-drivers:
 * MS Access: commercial; most convenient copy-and-paste options for bulk editing and when MS Access files are used
-* LibreOffice Base: free; similar to MS Access, but poorer copy-paste-options; apparently restricted SQL-command set
+* LibreOffice Base: free; similar to MS Access, but poorer copy-paste-options; apparently somewhat restricted SQL-command set
 
 DBMS-specific frontends:
 * SQLitebrowser: No convenient data editing options. Can only open db-files generates with parameter "-ascii", which, in turn, are not compatible with the ODBC-driver.  
