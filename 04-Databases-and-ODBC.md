@@ -1,12 +1,20 @@
 # General Information
-lumpR supports different [_Database Management Systems (DBMS)_](http://en.wikipedia.org/wiki/Database) for enhancing flexibility and portability.
-To connect to the DBMS, lumpR employs [_Open Database Connectivity (ODBC)_](http://en.wikipedia.org/wiki/Open_Database_Connectivity) as common interface . An interface to R, ([RODBC](http://cran.r-project.org/web/packages/RODBC/index.html)) exists, it is standard under Windows, and available for non-Windows platforms via [unixODBC](http://www.unixodbc.org).
+lumpR uses a database for for enhancing flexibility and portability. It supports different [_Database Management Systems (DBMS)_](http://en.wikipedia.org/wiki/Database) . 
+To connect to the DBMS, lumpR employs [_Open Database Connectivity (ODBC)_](http://en.wikipedia.org/wiki/Open_Database_Connectivity) as common interface .  It is standard under Windows, and available for non-Windows platforms via [unixODBC](http://www.unixodbc.org ). With that, R can communicate to the respective database using the package [RODBC](http://cran.r-project.org/web/packages/RODBC/index.html) .
 
 
 # Setup and Usage
-lumpR requires a) a working DBMS; b) the ODC-drivers and connection to it. Optionally, you may want to have a c) front end / GUI for manual modifications of the DB.
+lumpR requires 
 
-Choose one of the supported DBMS. Unfortunately, there is no silver bullet: All options have their pros and cons:
+a) a working [DBMS](#dbms); 
+
+b) the ODC-drivers and connection to it. 
+
+Optionally, you may want to have a 
+
+c) front end / GUI for manual modifications of the DB.
+
+Choose one of the supported DBMS. Others MAY also work, but have not been tested. Unfortunately, there is no silver bullet: All options have their pros and cons:
 
 ||support on Linux|support on Windows|extent of software|resulting DB in single, portable file?|remarks|
 |---|---|---|---|---|---|
@@ -18,6 +26,7 @@ Choose one of the supported DBMS. Unfortunately, there is no silver bullet: All 
 Note for Windows users: Make sure you use consistent architecture (32 OR 64 bit versions) for the entire software chain: DBMS, ODBC-driver, odbc-connection service, R. 
 Older systems often had issues with 64-bit versions (2017), 32-bit is recommended. As of 2024, 64-bit versions seem to be ok.
 
+<a id="dbms"></a>
 ## a) DBMS
 
 ### MariaDB
@@ -59,8 +68,9 @@ _HINT: A nice GUI for SQLite is SQLitebrowser ([LINK](http://sqlitebrowser.org))
 ### MS Access
 In contrast to the aforementioned DBMS, MS Access is commercial. However, the database and ODBC-driver are included in standard Windows (no further installations required). The front-end (MS Access application, see below) is part of the Office Suite, is not free, but optional for lumpR.
  
-
+<a id="odbc"></a>
 ## b) ODBC connection
+
 The following instructions were tested on Windows 10 64 bit.
 To manage ODBC sources under Windows go to:
 
@@ -81,8 +91,9 @@ Create a new source using the driver of the respective DBMS. The respective name
 	- choose created database in dropdown according to given database name
 	- continue through dialogs until end
 	
-
+<a id="frontend"></a>
 ## c) Frontend / GUI
+
 frontends supporting ODBC can be used on any of the DBMS:
 * MS Access: commercial; most convenient copy-and-paste options for bulk editing and when MS Access files are used
 * LibreOffice Base: free; similar to MS Access, but poorer copy-paste-options; apparently restricted SQL-command set
