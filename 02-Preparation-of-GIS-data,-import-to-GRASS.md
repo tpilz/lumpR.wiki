@@ -15,7 +15,9 @@ You can create a GRASS-location manually when you start GRASS. Alternatively, us
 # Importing data
 Import all geo-data that you want to include in the landscape discretization. You can use the GUI or the commands from  ``` data_import.sh ```. Some vector files need to converted to raster.
 Remember the names that you use for the layers, they need to be specified in the settings section of the template script. 
-The region of interest must be covered completely by each map, no NODATA-values are allowed. Fill any with appropriate interpolation, if needed (e.g. command ```r.grow``).
+The region of interest must be covered completely by each map, no NODATA-values are allowed. Fill any with appropriate interpolation, if needed (e.g. GRASS command ``` r.grow ```).
 
 After the import, there is no more need to use GRASS directly, as it will be accessed by the scripts in the background. However, results are exported back to GRASS, it is recommended visualize and modify the performed steps, if needed.
 
+# Preparing soil data
+The package [SoilDataPrep](https://github.com/TillF/SoilDataPrep/tree/master) is designed to help you with the generation of soil data, especially in conjunction with lumpR. 
