@@ -8,7 +8,7 @@ lumpR requires
 
 a) a working [DBMS](#dbms); 
 
-b) the [ODBC-driver](#odbc) and connection to it. 
+b) a connection to the DBMS, e.g. via the [ODBC-driver](#odbc). 
 
 Optionally, you may want to have a 
 
@@ -20,7 +20,7 @@ Choose one of the supported DBMS. Others MAY also work, but have not been tested
 |---|---|---|---|---|---|
 |MariaDB /MySQL|+|+|large|no|some issues with ODBC driver|
 |SQLite|+|+|small|yes||
-|MS Access|-|++|small on Windows|yes|proprietary;|
+|MS Access|-|++|small on Windows|yes|proprietary|
 
 
 Note for Windows users: Make sure you use consistent architecture (32 OR 64 bit versions) for the entire software chain: DBMS, ODBC-driver, odbc-connection service, R. 
@@ -32,10 +32,10 @@ Older systems often had issues with 64-bit versions (2017), 32-bit is recommende
 ### MariaDB
 MariaDB is an enhanced replacement for MySQL. Read [this article](http://www.computerworld.com.au/article/457551/dead_database_walking_mysql_creator_why_future_belongs_mariadb/) to encourage you using MariaDB rather than MySQL.
 
-It can be downloaded [HERE](https://mariadb.com/downloads/community/). The respective ODBC driver (a.k.a. "connector") can be found [HERE](https://mariadb.com/downloads/connectors/connectors-data-access/odbc-connector). Both need to be installed.
+It can be downloaded from [this website](https://mariadb.com/downloads/community/) or via your software manager. The respective ODBC driver (a.k.a. "connector") can be found [here](https://mariadb.com/downloads/connectors/connectors-data-access/odbc-connector). Both need to be installed.
 
 
-After download and installation you should create a new user rather than using _root_. This can be done with the accompanying front end HeidiSQL or from console:
+After download and installation you should create a new user rather than using _root_. This can be done with any f the [front ends](#frontend) or from console:
 
 * _START > programs > MariaDB > MySQL Client_ (Windows) or ```mysql``` from console
 * Create a new user: ```CREATE USER your_user_name IDENTIFIED BY 'your_password'; ```
@@ -59,7 +59,7 @@ _HINT: A nice cross-platform GUI for SQLite is [SQLitebrowser ](http://sqlitebro
 
 
 ### MS Access
-In contrast to the aforementioned DBMS, MS Access is commercial. However, the database and ODBC-driver are included in standard Windows (no further installations required). The front-end (MS Access application, see below) is part of the Office Suite is a powerful [frontend](#frontend). However, it is not free, and only optional for lumpR.
+In contrast to the aforementioned DBMS, MS Access is commercial. However, the database and ODBC-driver are included in standard Windows (no further installations required). The front-end (MS Access application, see below) is part of the Office Suite is a powerful [frontend](#frontend). However, it is not free, and only optional for lumpR. Libre Office base is a free alternative with comparable features.
  
 <a id="odbc"></a>
 ## b) ODBC connection
@@ -88,8 +88,9 @@ Create a new source using the driver of the respective DBMS. The respective name
 	
 <a id="frontend"></a>
 ## c) Frontend / GUI
-Frontends are not required for lumpR, but greatly facilitate teh inspection of the results and adjusting the parameters that lumpR could not determine. 
-Some frontends supporting ODBC can be used on any of the mentioned DBMS using their ODBC-drivers:
+Frontends are not required for lumpR, but greatly facilitate the inspection of the results and adjusting the parameters that lumpR could not determine. 
+Some frontends supporting ODBC can be used on any of the mentioned DBMS, e.g. using their ODBC-drivers:
+* [DBeaver](https://dbeaver.io/download/): Swiss-army knife DB-management tool
 * MS Access: commercial; most convenient copy-and-paste options for bulk editing and when MS Access files are used
 * LibreOffice Base: free; similar to MS Access, but poorer copy-paste-options; apparently somewhat restricted SQL-command set
 
