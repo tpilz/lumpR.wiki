@@ -72,6 +72,7 @@ sudo apt install libmyodbc odbc-mariadb unixodbc
 ```
 2. Find the exact driver name:
 ```cat /etc/odbcinst.ini```
+
 ```
 [MariaDB Unicode]
 Driver=libmaodbc.so
@@ -79,7 +80,7 @@ Description=MariaDB Connector/ODBC(Unicode)
 Threading=0
 UsageCount=1
 ```
-Here the driver name is ``M̀ariaDB Unicode``` Use this name for registering your database in ```/etc/odbc.ini``
+Here the driver name is ```M̀ariaDB Unicode``` Use this name for registering your database in ```/etc/odbc.ini```
 
 3.. The database now has to be registered in ```/etc/odbc.ini``` 
 ```
