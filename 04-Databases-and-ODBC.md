@@ -90,14 +90,14 @@ Create a new source using the driver of the respective DBMS. The respective name
 ## c) Frontend / GUI
 Frontends are not required for lumpR, but greatly facilitate the inspection of the results and adjusting the parameters that lumpR could not determine. 
 Some frontends supporting ODBC can be used on any of the mentioned DBMS, e.g. using their ODBC-drivers:
-* [DBeaver](https://dbeaver.io/download/): Swiss-army knife DB-management tool
-Setting up DBeaver on Linux: 
+* [DBeaver](https://dbeaver.io/download/): Swiss-army knife DB-management tool  
+Setting up DBeaver on Linux:   
 1. Create a database:
-'''sudo mysql'''
-'''CREATE DATABASE IF NOT EXISTS your_databasename;
+```sudo mysql```
+```CREATE DATABASE IF NOT EXISTS your_databasename;
 GRANT ALL PRIVILEGES ON your_databasename.* TO 'dbeaver_user'@'localhost';
 FLUSH PRIVILEGES;  
-
+```
 * MS Access: commercial; most convenient copy-and-paste options for bulk editing and when MS Access files are used
 * LibreOffice Base: free; similar to MS Access, but poorer copy-paste-options; apparently somewhat restricted SQL-command set
 
