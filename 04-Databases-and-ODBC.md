@@ -97,8 +97,16 @@ User = dbeaver_user
 Password = your_password
 ```
 4. You can test if the connection works:
-``isql -v your_databasename```
+```isql -v your_databasename```
+5. If step 4.) worked, than you should be able to connect your database in R. E.g.
+```
+library(DBI)
+library(lumpR)
 
+dbname = "your_databasename"
+
+con <- dbConnect(odbc(), "your_databasename")  # DSN name
+```
 
 For more info see e.g. these [Instructions](https://wiki.ubuntuusers.de/ODBC-Datenquellen_einrichten/)
 
