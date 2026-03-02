@@ -65,7 +65,41 @@ In contrast to the aforementioned DBMS, MS Access is commercial. However, the da
 ## b) ODBC connection
 Make sure you installed the ODBC-drivers (a.k.a. "connectors") corresponding to your chosen DBMS and platform.
 
-For configuring ODBC-drivers under Linux, see e.g. these [Instructions](https://wiki.ubuntuusers.de/ODBC-Datenquellen_einrichten/)
+Configuring ODBC-drivers under Linux:  
+1. Install the necessary libraries:  
+```sudo apt update  
+sudo apt install libmyodbc odbc-mariadb unixodbc  
+```
+2. Find the exact driver name:
+```cat /etc/odbcinst.ini```
+```
+[MariaDB Unicode]
+Driver=libmaodbc.so
+Description=MariaDB Connector/ODBC(Unicode)
+Threading=0
+UsageCount=1
+```
+Here the driver name is ``M̀ariaDB Unicode``` Use this name for registering your database in ```/etc/odbc.ini``
+
+3.. The database now has to be registered in ```/etc/odbc.ini``` 
+```
+sudo nano /etc/odbc.ini  
+```
+Add the info of the database in this file.
+```
+[your_databasename]
+Driver = MariaDB Unicode
+Server = localhost
+Port = 3306
+Database = your_databasename
+User = dbeaver_user
+Password = your_password
+```
+4. You can test if the connection works:
+``isql -v your_databasename```
+
+
+For more info see e.g. these [Instructions](https://wiki.ubuntuusers.de/ODBC-Datenquellen_einrichten/)
 
 To manage ODBC sources under Windows go to (tested on Windows 10 64 bit):
 
@@ -103,8 +137,6 @@ EXIT
 ```mysql -u dbeaver_user -p -h localhost -P 3306 your_databasename < /path/to/BN.sql ```
 
 3. Open DBeaver, Database > New database connection > MariaDB > Server HOst = localhost, Port=3306, Database=your_databasename, user=dbeaver_user, Password=your_password > Finish. You should now be able to browse and modify the database in DBeaver.
-
-
 
 * MS Access: commercial; most convenient copy-and-paste options for bulk editing and when MS Access files are used
 * LibreOffice Base: free; similar to MS Access, but poorer copy-paste-options; apparently somewhat restricted SQL-command set
